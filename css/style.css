@@ -1,0 +1,80 @@
+
+/* =========================================
+   VECTRON P-286
+   GLOBAL STYLES
+========================================= */
+
+:root {
+    --case-color: #c4c0ae;
+    --case-light: #dedbcc;
+    --case-dark: #858477;
+
+    --key-color: #d0cec0;
+    --key-special: #a6a697;
+
+    --background: #282a27;
+    --text-dark: #353730;
+
+    --screen-off: #111711;
+    --screen-on: #172a1b;
+    --screen-text: #a3c68c;
+
+    --led-green: #8acb48;
+    --led-yellow: #e5a53b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 25px;
+
+    padding: 30px 20px;
+
+    background: var(--background);
+    color: var(--text-dark);
+
+    font-family: "Courier New", monospace;
+}
+
+button {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+button:focus-visible {
+    outline: 2px solid #698b59;
+    outline-offset: 2px;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+    background: #a3c68c;
+    color: #172a1b;
+}

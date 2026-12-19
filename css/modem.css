@@ -1,0 +1,194 @@
+
+/* =========================================
+   VECTRON VM-2400
+   EXTERNAL DATA MODEM
+========================================= */
+
+.external-modem {
+    width: 100%;
+    max-width: 510px;
+
+    flex-shrink: 0;
+
+    margin: 0 auto;
+    padding: 12px;
+
+    background: var(--case-color);
+
+    border: 3px solid var(--case-dark);
+    border-radius: 6px;
+
+    box-shadow:
+        inset 2px 2px 0 var(--case-light),
+        0 6px 0 #65655b,
+        0 10px 15px #0003;
+}
+
+/* =========================================
+   MODEM FRONT PANEL
+========================================= */
+
+.modem-front {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding: 12px;
+
+    background: #30352f;
+
+    border: 2px solid #77796f;
+}
+
+/* =========================================
+   MODEM BRAND
+========================================= */
+
+.modem-brand {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    color: #d0d0bd;
+}
+
+.modem-brand strong {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    letter-spacing: 3px;
+}
+
+.modem-brand span {
+    font-size: 9px;
+}
+
+.modem-brand small {
+    font-size: 8px;
+    color: #93988b;
+}
+
+/* =========================================
+   MODEM INDICATORS
+========================================= */
+
+.modem-indicators {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+.modem-indicator {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 5px;
+
+    font-size: 8px;
+    color: #d0d0bd;
+}
+
+.modem-led {
+    display: inline-block;
+
+    width: 9px;
+    height: 9px;
+
+    background: #535c49;
+
+    border: 1px solid #77796f;
+    border-radius: 50%;
+
+    transition:
+        background 0.1s,
+        box-shadow 0.1s;
+}
+
+.modem-led.active {
+    background: var(--led-green);
+
+    box-shadow:
+        0 0 6px var(--led-green);
+}
+
+#modem-rd.active,
+#modem-sd.active {
+    background: var(--led-yellow);
+
+    box-shadow:
+        0 0 6px var(--led-yellow);
+}
+
+/* =========================================
+   MODEM POWER BUTTON
+========================================= */
+
+#modem-power {
+    padding: 7px 10px;
+
+    background: #a6a697;
+
+    border: 1px solid #77796f;
+    border-bottom: 3px solid #65675c;
+
+    font-size: 9px;
+    font-weight: bold;
+}
+
+#modem-power:hover {
+    background: #b5b5a6;
+}
+
+#modem-power:active {
+    transform: translateY(2px);
+}
+
+#modem-power.active {
+    background: #8c9b79;
+}
+
+/* =========================================
+   MODEM VENTILATION
+========================================= */
+
+.modem-vent {
+    width: 100%;
+    height: 14px;
+
+    margin: 12px 0;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #77796f 0px,
+        #77796f 3px,
+        transparent 3px,
+        transparent 10px
+    );
+}
+
+/* =========================================
+   MODEM FOOTER
+========================================= */
+
+.modem-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    color: #656858;
+
+    font-size: 7px;
+    letter-spacing: 1px;
+}

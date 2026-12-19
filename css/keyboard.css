@@ -1,0 +1,178 @@
+
+/* =========================================
+   VECTRON P-286
+   KEYBOARD CONTROLLER
+========================================= */
+
+.keyboard {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+    padding: 14px;
+
+    background: #85877b;
+
+    border: 2px solid #77796f;
+    border-radius: 5px;
+
+    box-shadow:
+        inset 0 0 12px #0003;
+
+    user-select: none;
+}
+
+/* =========================================
+   KEYBOARD ROWS
+========================================= */
+
+.key-row {
+    display: flex;
+
+    width: 100%;
+
+    gap: 5px;
+}
+
+/* =========================================
+   STANDARD KEYS
+========================================= */
+
+.key {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 1 1 0;
+
+    width: auto;
+    min-width: 0;
+    height: 40px;
+
+    padding: 0;
+
+    background: var(--key-color);
+    color: #353730;
+
+    border: 1px solid #e5e2d5;
+    border-right-color: #aaa99c;
+    border-bottom: 4px solid #77796f;
+
+    border-radius: 3px;
+
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    box-shadow:
+        0 1px 2px #0003;
+
+    transition:
+        transform 0.08s,
+        background 0.08s;
+}
+
+.key:hover {
+    background: #dedcce;
+}
+
+/* =========================================
+   SPECIAL KEYS
+========================================= */
+
+.key.special,
+.key.wide {
+    flex: 1.4 1 0;
+
+    background: var(--key-special);
+
+    font-size: 11px;
+}
+
+.key.special:hover,
+.key.wide:hover {
+    background: #b6b6a8;
+}
+
+.key[data-key="ESC"] {
+    flex: 1.3 1 0;
+}
+
+.key[data-key="TAB"] {
+    flex: 1.5 1 0;
+}
+
+.key[data-key="CAPS"] {
+    flex: 1.6 1 0;
+}
+
+.key[data-key="ENTER"] {
+    flex: 1.8 1 0;
+}
+
+.key[data-key="BKSP"] {
+    flex: 1.8 1 0;
+}
+
+.key[data-key="SHIFT"] {
+    flex: 2 1 0;
+}
+
+.key[data-key="CTRL"],
+.key[data-key="ALT"] {
+    flex: 1.3 1 0;
+}
+
+/* =========================================
+   SPACE BAR
+========================================= */
+
+.key.space,
+.key[data-key="SPACE"] {
+    flex: 6 1 0;
+
+    background: var(--key-color);
+}
+
+/* =========================================
+   FUNCTION KEYS
+========================================= */
+
+.key[data-key^="F"] {
+    font-size: 11px;
+}
+
+/* =========================================
+   PRESSED STATE
+========================================= */
+
+.key.pressed,
+.key:active {
+    transform: translateY(3px);
+
+    background: #a3a597;
+
+    border-bottom-width: 1px;
+
+    box-shadow: none;
+}
+
+/* =========================================
+   KEYBOARD POWER STATE
+========================================= */
+
+.notebook:not(.running):not(.system-input) .key {
+    pointer-events: none;
+    cursor: default;
+}
+
+.notebook.running .key,
+.notebook.system-input .key {
+    pointer-events: auto;
+    cursor: pointer;
+}

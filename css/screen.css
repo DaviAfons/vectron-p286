@@ -1,0 +1,161 @@
+
+/* =========================================
+   VECTRON P-286
+   MONOCHROME DISPLAY
+========================================= */
+
+.screen-frame {
+    width: 100%;
+
+    padding: 22px;
+
+    background: #373a32;
+
+    border: 4px solid #858477;
+    border-radius: 7px;
+
+    box-shadow:
+        inset 0 0 12px #0005;
+}
+
+/* =========================================
+   SCREEN
+========================================= */
+
+.screen {
+    position: relative;
+
+    width: 100%;
+    height: 350px;
+
+    padding: 18px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: var(--screen-off);
+    color: var(--screen-text);
+
+    border: 3px solid #292e25;
+    border-radius: 3px;
+
+    box-shadow:
+        inset 0 0 30px #0008;
+
+    scrollbar-width: none;
+
+    transition:
+        background 0.3s,
+        box-shadow 0.3s;
+}
+
+.screen::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================================
+   POWERED SCREEN
+========================================= */
+
+.screen.powered {
+    background: var(--screen-on);
+
+    box-shadow:
+        inset 0 0 35px #0008,
+        inset 0 0 60px #40652b22;
+}
+
+.screen:not(.powered) #terminal {
+    visibility: hidden;
+}
+
+.screen:not(.powered)::after {
+    opacity: 0;
+}
+
+/* =========================================
+   SCANLINE EFFECT
+========================================= */
+
+.screen::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        #00000015 2px,
+        #00000015 3px
+    );
+
+    pointer-events: none;
+
+    opacity: 0.35;
+}
+
+/* =========================================
+   TERMINAL
+========================================= */
+
+#terminal {
+    position: relative;
+
+    width: 100%;
+    min-height: 100%;
+
+    color: var(--screen-text);
+
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    font-weight: normal;
+
+    line-height: 1.4;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    tab-size: 4;
+
+    text-shadow:
+        0 0 3px #a3c68c44;
+}
+
+/* =========================================
+   APPLICATION MODE
+========================================= */
+
+.screen.app-mode {
+    overflow-y: auto;
+}
+
+.screen.app-mode #terminal {
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+/* =========================================
+   TERMINAL CURSOR
+========================================= */
+
+.cursor {
+    display: inline-block;
+
+    width: 8px;
+    height: 14px;
+
+    background: var(--screen-text);
+
+    vertical-align: text-bottom;
+
+    animation: cursorBlink 1s step-end infinite;
+}
+
+@keyframes cursorBlink {
+    50% {
+        opacity: 0;
+    }
+}

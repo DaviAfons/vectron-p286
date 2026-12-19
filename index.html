@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="author" content="Davi Afonso">
+
+    <meta name="description"
+          content="Vectron P-286 - A fictional 1989 portable computer simulator.">
+
+    <meta name="theme-color" content="#282a27">
+
+    <title>Vectron P-286 Portable</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="assets/images/favicon.svg">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/notebook.css">
+    <link rel="stylesheet" href="css/screen.css">
+    <link rel="stylesheet" href="css/keyboard.css">
+    <link rel="stylesheet" href="css/modem.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- VECTRON P-286 -->
+
+    <main class="notebook">
+
+        <!-- DISPLAY -->
+
+        <section class="display-unit">
+
+            <div class="screen-frame">
+
+                <div class="screen" id="screen">
+
+                    <div id="terminal"></div>
+
+                </div>
+
+            </div>
+
+            <div class="display-footer">
+
+                <div class="brand">
+
+                    <div class="brand-symbol">V</div>
+
+                    <div class="brand-text">
+
+                        <strong>VECTRON</strong>
+
+                        <span>P-286 PORTABLE</span>
+
+                    </div>
+
+                </div>
+
+                <div class="model">
+
+                    PERSONAL COMPUTER
+                    <br>
+                    MODEL 1989
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HINGE -->
+
+        <div class="hinge"></div>
+
+        <!-- NOTEBOOK BASE -->
+
+        <section class="base">
+
+            <!-- CONTROL PANEL -->
+
+            <div class="control-panel">
+
+                <div class="indicators">
+
+                    <div class="indicator">
+
+                        <span class="led"
+                              id="led-power"></span>
+
+                        POWER
+
+                    </div>
+
+                    <div class="indicator">
+
+                        <span class="led"
+                              id="led-hdd"></span>
+
+                        HDD
+
+                    </div>
+
+                    <div class="indicator">
+
+                        <span class="led"
+                              id="led-battery"></span>
+
+                        BATTERY
+
+                        <span id="battery-level">
+                            100%
+                        </span>
+
+                    </div>
+
+                    <div class="indicator">
+
+                        <span class="led"
+                              id="led-floppy"></span>
+
+                        FDD
+
+                    </div>
+
+                </div>
+
+                <!-- BUTTONS -->
+
+                <div class="buttons">
+
+                    <button id="service-button">
+                        SERVICE
+                    </button>
+
+                    <button id="ac-button">
+                        AC ON
+                    </button>
+
+                    <button id="power-button">
+                        POWER
+                    </button>
+
+                    <button id="reset-button">
+                        RESET
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- KEYBOARD -->
+
+            <div class="keyboard" id="keyboard"></div>
+
+            <!-- HARDWARE PANEL -->
+
+            <div class="hardware-panel">
+
+                <div class="speaker"></div>
+
+                <div class="hardware-label">
+
+                    <strong>80286</strong>
+
+                    <span>16-BIT PROCESSOR</span>
+
+                    <span>12 MHz</span>
+
+                </div>
+
+                <!-- FLOPPY DRIVE -->
+
+                <div class="floppy-drive">
+
+                    <span>3.5" FLOPPY DISK</span>
+
+                    <div class="floppy-slot"
+                         id="floppy-slot">
+
+                        <div class="floppy-disk"
+                             id="floppy-disk">
+
+                            <div class="floppy-label"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floppy-controls">
+
+                        <button id="insert-button">
+                            INSERT
+                        </button>
+
+                        <button class="eject-button"
+                                id="eject-button">
+                            EJECT
+                        </button>
+
+                    </div>
+
+                    <input type="file"
+                           id="floppy-import"
+                           accept=".vfd,.json"
+                           hidden>
+
+                </div>
+
+            </div>
+
+            <!-- MANUFACTURER -->
+
+            <div class="manufacturer">
+
+                <span>
+                    VECTRON COMPUTER CORPORATION © 1989
+                </span>
+
+                <span>
+                    COMPUTING WITHOUT BOUNDARIES
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- VECTRON VM-2400 MODEM -->
+
+    <section class="external-modem">
+
+        <div class="modem-front">
+
+            <div class="modem-brand">
+
+                <strong>VECTRON</strong>
+
+                <span>VM-2400 DATA MODEM</span>
+
+                <small>RS-232 / 2400 BPS</small>
+
+            </div>
+
+            <div class="modem-indicators">
+
+                <div class="modem-indicator">
+
+                    <span class="modem-led"
+                          id="modem-pwr"></span>
+
+                    PWR
+
+                </div>
+
+                <div class="modem-indicator">
+
+                    <span class="modem-led"
+                          id="modem-aa"></span>
+
+                    AA
+
+                </div>
+
+                <div class="modem-indicator">
+
+                    <span class="modem-led"
+                          id="modem-cd"></span>
+
+                    CD
+
+                </div>
+
+                <div class="modem-indicator">
+
+                    <span class="modem-led"
+                          id="modem-oh"></span>
+
+                    OH
+
+                </div>
+
+                <div class="modem-indicator">
+
+                    <span class="modem-led"
+                          id="modem-rd"></span>
+
+                    RD
+
+                </div>
+
+                <div class="modem-indicator">
+
+                    <span class="modem-led"
+                          id="modem-sd"></span>
+
+                    SD
+
+                </div>
+
+            </div>
+
+            <button id="modem-power">
+                POWER
+            </button>
+
+        </div>
+
+        <div class="modem-vent"></div>
+
+        <div class="modem-footer">
+
+            <span>VECTRON COMPUTER CORPORATION</span>
+
+            <span>MODEL 1989</span>
+
+        </div>
+
+    </section>
+
+    <!-- KEYBOARD AND SOUND -->
+
+    <script src="js/keyboard.js"></script>
+    <script src="js/speaker.js"></script>
+
+    <!-- MEMORY AND BATTERY -->
+
+    <script src="js/memory.js"></script>
+    <script src="js/battery.js"></script>
+
+    <!-- HARDWARE AND BIOS -->
+
+    <script src="js/hardware.js"></script>
+    <script src="js/bios.js"></script>
+    <script src="js/boot.js"></script>
+
+    <!-- STORAGE AND OPERATING SYSTEM -->
+
+    <script src="js/filesystem.js"></script>
+    <script src="js/floppy.js"></script>
+    <script src="js/dos.js"></script>
+
+    <!-- COMMUNICATION -->
+
+    <script src="js/serial.js"></script>
+    <script src="js/modem.js"></script>
+    <script src="js/bbs.js"></script>
+
+    <!-- NATIVE APPLICATIONS -->
+
+    <script src="js/apps/editor.js"></script>
+    <script src="js/apps/calculator.js"></script>
+    <script src="js/apps/filemanager.js"></script>
+    <script src="js/apps/diagnostics.js"></script>
+    <script src="js/apps/terminal.js"></script>
+
+    <script src="js/apps.js"></script>
+
+    <!-- MAINTENANCE -->
+
+    <script src="js/faults.js"></script>
+    <script src="js/service.js"></script>
+    <script src="js/maintenance.js"></script>
+
+    <!-- MAIN CONTROLLER -->
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
